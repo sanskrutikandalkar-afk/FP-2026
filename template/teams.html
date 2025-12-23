@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Rajgeet Multispecialist Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .team-container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .team-header h1 {
+            font-size: 2.5rem;
+            color: var(--dashboard-text);
+            margin-bottom: 10px;
+        }
+
+        .team-header p {
+            color: var(--dashboard-text-muted);
+            font-size: 1.1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-card {
+            background: var(--dashboard-card);
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover), var(--glow);
+            border-color: var(--primary-light);
+        }
+
+        .team-card-header {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .team-card-avatar {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--dashboard-bg);
+            overflow: hidden;
+        }
+
+        .team-card-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-card-body {
+            padding: 60px 25px 25px;
+            text-align: center;
+        }
+
+        .team-card-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dashboard-text);
+            margin-bottom: 5px;
+        }
+
+        .team-card-role {
+            color: var(--primary-light);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .team-card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .team-card-info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--dashboard-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .team-card-info-item i {
+            color: var(--primary-light);
+            width: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .team-card-body {
+                padding: 50px 20px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-heartbeat"></i> <span>Rajgeet Multispecialist Hospital</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> <span>About</span></a></li>
+                <li><a href="#features"><i class="fas fa-star"></i> <span>Features</span></a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
+                <li><a href="{{ url_for('teams') }}" class="active"><i class="fas fa-users"></i> <span>Our Team</span></a></li>
+                <li><a href="{{ url_for('auth') }}"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <h2>Our Team</h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <h4>Welcome</h4>
+                        <small>Rajgeet Multispecialist Hospital</small>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=150&h=150&fit=crop&crop=face" alt="Hospital" class="user-img">
+                </div>
+            </header>
+
+            <div class="team-container">
+                <div class="team-header">
+                    <h1>Meet Our Medical Team</h1>
+                    <p>Our experienced healthcare professionals are dedicated to providing exceptional care</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Team Member 1 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face" alt="Dr. Rajendra">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Rajendra Kumar</h3>
+                            <p class="team-card-role">Chief Cardiologist</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>rajendra.kumar@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43210</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face" alt="Dr. Anil Kumar">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Anil Kumar</h3>
+                            <p class="team-card-role">Neurologist</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>anil.kumar@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43211</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1594824804732-ca8db723f8fa?w=150&h=150&fit=crop&crop=face" alt="Dr. Sunita Sharma">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Sunita Sharma</h3>
+                            <p class="team-card-role">Pediatrician</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>sunita.sharma@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43212</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 4 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=150&h=150&fit=crop&crop=face" alt="Dr. Vikram Singh">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Vikram Singh</h3>
+                            <p class="team-card-role">Orthopedic Surgeon</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>vikram.singh@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43213</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 5 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1594824804732-ca8db723f8fa?w=150&h=150&fit=crop&crop=face" alt="Dr. Meera Patel">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Meera Patel</h3>
+                            <p class="team-card-role">Gynecologist</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>meera.patel@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43214</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 6 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face" alt="Dr. Ramesh Gupta">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Ramesh Gupta</h3>
+                            <p class="team-card-role">Dermatologist</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>ramesh.gupta@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43215</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 7 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face" alt="Dr. Kavita Jain">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Kavita Jain</h3>
+                            <p class="team-card-role">Ophthalmologist</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>kavita.jain@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43216</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 8 -->
+                    <div class="team-card">
+                        <div class="team-card-header">
+                            <div class="team-card-avatar">
+                                <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=150&h=150&fit=crop&crop=face" alt="Dr. Amit Verma">
+                            </div>
+                        </div>
+                        <div class="team-card-body">
+                            <h3 class="team-card-name">Dr. Amit Verma</h3>
+                            <p class="team-card-role">General Physician</p>
+                            <div class="team-card-info">
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>amit.verma@rajgeet.com</span>
+                                </div>
+                                <div class="team-card-info-item">
+                                    <i class="fas fa-phone"></i>
+                                    <span>+91 98765 43217</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
